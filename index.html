@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoiSait - Главная</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.4;
+        }
+
+        /* Фиксированное меню */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e5e5e7;
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #0071e3;
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            color: #0071e3;
+            background-color: rgba(0, 113, 227, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 0;
+            padding: 0 20px;
+            min-height: calc(100vh - 200px); /* Чтобы футер не прыгал */
+        }
+
+        /* Анимация появления */
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInSlide 0.5s ease forwards;
+        }
+
+        /* Герой секция */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .hero h1:hover {
+            transform: scale(1.02);
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+
+        .hero p:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #0071e3;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            border-color: #0071e3;
+            color: #0071e3;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 113, 227, 0.3);
+        }
+
+        /* Продукты */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 200px;
+            height: 200px;
+            background: #f5f5f7;
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #86868b;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            overflow: hidden;
+        }
+
+        .product-card:hover .product-image {
+            background: #0071e3;
+            color: white;
+            border-color: #0056b3;
+            transform: scale(1.1);
+        }
+
+        .product-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover h3 {
+            color: #0071e3;
+            transform: scale(1.05);
+        }
+
+        .product-card p {
+            color: #86868b;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover p {
+            color: #666;
+            transform: translateY(2px);
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1d1d1f;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .product-card:hover .price {
+            color: #0071e3;
+            transform: scale(1.1);
+        }
+
+        .buy-btn {
+            background: #1d1d1f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            background: #0071e3;
+            transform: scale(1.05);
+        }
+
+        /* Информационные секции */
+        .info-section {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+        }
+
+        .info-section p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Футер */
+        .footer {
+            background: #1d1d1f;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #86868b;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #86868b;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #1d1d1f;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 18px; }
+            .footer-links { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фиксированное меню -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo" onclick="showSection('home'); return false;">MoiSait</a>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('home'); return false;">Главная</a>
+                <a href="#" onclick="showSection('money'); return false;">Деньги на ветер</a>
+                <a href="#" onclick="showSection('about'); return false;">О нас</a>
+                <a href="#" onclick="showSection('despair'); return false;">Дизмораль</a>
+                <a href="#" onclick="showSection('cart'); return false;">Корзина (<span id="cartCount">0</span>)</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Главная секция -->
+        <section id="home" class="hero">
+            <h1>Инноваций не будет ни у кого!</h1>
+            <p>Закройте для себя будущее технологий сейчас</p>
+            <a href="#" class="cta-button" onclick="openPayment(); return false;">Купить сейчас</a>
+        </section>
+
+        <!-- Продукты -->
+        <section id="products" class="products">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="tel4.jpg" alt="Смартфон" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                </div>
+                <h3>MyXlam Pro</h3>
+                <p>(Мало)мощный (смарт)фон с продвинутым корпусом</p>
+                <div class="price">$999999</div>
+                <button class="buy-btn" onclick="addToCart('MyXlam Pro', 999999)">В корзину</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="not4.jpg" alt="Ноутбук" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                </div>
+                <h3>MyMusor Air</h3>
+                <p>(Не)лёгкий и производительный ноутбук</p>
+                <div class="price">$1299999</div>
+                <button class="buy-btn" onclick="addToCart('MyMusor Air', 1299999)">В корзину</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="ch4.jfif" alt="Часы" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                </div>
+                <h3>MyGrusha Series</h3>
+                <p>Тупые часы для пассивного образа жизни</p>
+                <div class="price">$3999999999</div>
+                <button class="buy-btn" onclick="addToCart('MyGrusha Series', 3999999999)">В корзину</button>
+            </div>
+        </section>
+
+        <!-- Раздел "Деньги на ветер" -->
+        <section id="money" class="info-section" style="display: none;">
+            <h2>Деньги на ветер</h2>
+            <p>Здесь вы можете просто отдать нам свои деньги. Без товара, без доставки, без возврата. Просто нажмите кнопку, и мы спишем с вашей карты случайную сумму. Спасибо за доверие!</p>
+            <button class="cta-button" onclick="openPayment()">Отдать деньги</button>
+        </section>
+
+        <!-- Раздел "О нас" -->
+        <section id="about" class="info-section" style="display: none;">
+            <h2>О нас</h2>
+            <p>Мы — компания MoiSait. Мы самые крутые, самые инновационные и самые честные. Настолько честные, что прямо говорим: наши товары — мусор. Но вы всё равно покупайте, потому что мы очень крутая компания, а вы — нет.</p>
+            <p>Наша миссия — сделать так, чтобы вы потратили как можно больше денег на как можно более бесполезные вещи. И у нас это отлично получается!</p>
+        </section>
+
+        <!-- Раздел "Дизмораль" -->
+        <section id="despair" class="info-section" style="display: none;">
+            <h2>Дизмораль</h2>
+            <p id="despairText">Нажмите кнопку, чтобы получить порцию дизморали.</p>
+            <button class="cta-button" onclick="randomDespair()">Получить дизмораль</button>
+        </section>
+
+        <!-- Раздел "Корзина" -->
+        <section id="cart" class="info-section" style="display: none;">
+            <h2>Корзина</h2>
+            <div id="cartItems"></div>
+            <p id="cartTotal">Итого: $0</p>
+            <button class="cta-button" onclick="openPayment()">Оплатить</button>
+        </section>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePayment()">&times;</span>
+            <h2>Оплата наличными</h2>
+            <p>Пожалуйста, вставьте наличные в дисковод вашего компьютера.</p>
+            <p style="font-size: 14px; color: #86868b;">* Если дисковод отсутствует, попробуйте засунуть купюру в щель между клавишами.</p>
+            <button class="cta-button" onclick="confirmPayment()">Я вставил</button>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSuccess()">&times;</span>
+            <h2>Оплата принята!</h2>
+            <p>Ваши деньги успешно потеряны. Ожидайте доставку в течение 100 лет.</p>
+            <p style="font-size: 14px; color: #86868b;">Спасибо, что выбрали MoiSait!</p>
+            <button class="cta-button" onclick="closeSuccess()">Понятно</button>
+        </div>
+    </div>
+
+    <div id="contactsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeContacts()">&times;</span>
+            <h2>Контакты</h2>
+            <p>Телефон психбольницы: <strong>8-800-555-35-35</strong></p>
+            <p>Звоните, если вам всё ещё кажется, что вы купили что-то полезное.</p>
+            <p>Электронная почта (настоящая, Apple): <strong>support@apple.com</strong></p>
+            <button class="cta-button" onclick="closeContacts()">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="creditModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCredit()">&times;</span>
+            <h2>Условия кредита</h2>
+            <p>Наши условия самые выгодные! Ставка — всего 999% годовых. Первый платёж — через 5 минут после оформления. За刨г — ваша квартира, машина и почка. При просрочке мы забираем всё, включая вашу кошку.</p>
+            <button class="cta-button" onclick="closeCredit()">Согласен</button>
+        </div>
+    </div>
+
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePrivacy()">&times;</span>
+            <h2>Политика конфиденциальности</h2>
+            <p>Мы собираем все ваши данные: имя, адрес, номер карты, историю браузера, геолокацию, данные о ваших снах и тайные желания. Мы продаём их третьим лицам, четвёртым лицам и просто всем желающим. Ваша конфиденциальность — наша самая неконфиденциальная ценность!</p>
+            <button class="cta-button" onclick="closePrivacy()">Понятно</button>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p>© 2024 MySait. Все права не защищены.</p>
+        <div class="footer-links">
+            <a href="#" onclick="openPrivacy(); return false;">Политика конфиденциальности</a>
+            <a href="#" onclick="openCredit(); return false;">Условия кредита</a>
+            <a href="#" onclick="openContacts(); return false;">Контакты</a>
+        </div>
+    </footer>
+
+    <!-- Встроенный скрипт -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Навигация
+            window.showSection = function(id) {
+                // 1. Сначала скрываем ВСЕ секции
+                const allSections = ['home', 'products', 'money', 'about', 'despair', 'cart'];
+                allSections.forEach(sec => {
+                    const el = document.getElementById(sec);
+                    if (el) {
+                        el.style.display = 'none';
+                        el.classList.remove('animate-in'); // Сбрасываем анимацию
+                    }
+                });
+
+                // 2. Показываем нужную секцию
+                let targetElement = null;
+                if (id === 'home') {
+                    document.getElementById('home').style.display = 'block';
+                    document.getElementById('products').style.display = 'grid';
+                    targetElement = document.getElementById('home');
+                } else if (id === 'cart') {
+                    document.getElementById('cart').style.display = 'block';
+                    renderCart();
+                    targetElement = document.getElementById('cart');
+                } else {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.style.display = 'block';
+                        targetElement = el;
+                    }
+                }
+
+                // 3. Прокручиваем страницу в самый верх и запускаем анимацию
+                if (targetElement) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' }); // Принудительно наверх
+                    
+                    // Хак, чтобы браузер успел пересчитать высоту перед анимацией
+                    void targetElement.offsetWidth; 
+                    targetElement.classList.add('animate-in');
+                }
+            };
+
+            // Корзина
+            let cart = [];
+            window.addToCart = function(name, price) {
+                cart.push({ name, price });
+                document.getElementById('cartCount').innerText = cart.length;
+                alert(`Товар "${name}" добавлен в корзину!`);
+            };
+
+            function renderCart() {
+                const container = document.getElementById('cartItems');
+                container.innerHTML = '';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    container.innerHTML += `<p>${index + 1}. ${item.name} — $${item.price}</p>`;
+                });
+                document.getElementById('cartTotal').innerText = `Итого: $${total}`;
+            }
+
+            // Дизмораль
+            const despairTexts = [
+                "Вы никогда не станете успешным. Ваши родители разочарованы.",
+                "Каждый день вы становитесь на день ближе к смерти. Поздравляем!",
+                "Ваши мечты не сбудутся. Пора смириться.",
+                "Вы тратите свою жизнь на чтение этого текста. И это не изменится.",
+                "Все ваши друзья уже добились успеха. А вы — нет.",
+                "Этот сайт — единственное, что у вас есть. И он тоже скоро закроется.",
+                "Вы никогда не найдёте свою вторую половинку. Кот тоже не поможет.",
+                "Ваш начальник считает вас посредственностью. И он прав."
+            ];
+
+            window.randomDespair = function() {
+                const randomIndex = Math.floor(Math.random() * despairTexts.length);
+                document.getElementById('despairText').innerText = despairTexts[randomIndex];
+            };
+
+            // Модалки
+            window.openPayment = function() { document.getElementById('paymentModal').style.display = 'flex'; };
+            window.closePayment = function() { document.getElementById('paymentModal').style.display = 'none'; };
+            window.confirmPayment = function() {
+                closePayment();
+                document.getElementById('successModal').style.display = 'flex';
+            };
+            window.closeSuccess = function() { document.getElementById('successModal').style.display = 'none'; };
+            
+            window.openContacts = function() { document.getElementById('contactsModal').style.display = 'flex'; };
+            window.closeContacts = function() { document.getElementById('contactsModal').style.display = 'none'; };
+            
+            window.openCredit = function() { document.getElementById('creditModal').style.display = 'flex'; };
+            window.closeCredit = function() { document.getElementById('creditModal').style.display = 'none'; };
+            
+            window.openPrivacy = function() { document.getElementById('privacyModal').style.display = 'flex'; };
+            window.closePrivacy = function() { document.getElementById('privacyModal').style.display = 'none'; };
+
+            window.onclick = function(event) {
+                const modals = ['paymentModal', 'successModal', 'contactsModal', 'creditModal', 'privacyModal'];
+                modals.forEach(id => {
+                    const modal = document.getElementById(id);
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            };
+        });
+    </script>
+</body> 
+</html>
